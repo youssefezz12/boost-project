@@ -1,0 +1,3 @@
+/home/green/boost-project/build/CMakeFiles/myboostapp.dir
+/home/green/boost-project/build/CMakeFiles/edit_cache.dir
+/home/green/boost-project/build/CMakeFiles/rebuild_cache.dir

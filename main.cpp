@@ -7,17 +7,30 @@
 
 int main() {
     boost::asio::io_context io_context;
-    boost::asio::stream_file stream(io_context, "2.txt", boost::asio::stream_file::read_only);
 
-    std::vector<char> arr(BUFFER_SIZE);
+    boost::asio::stream_file stream1(io_context, "1.txt", boost::asio::stream_file::read_only);
+    boost::asio::stream_file stream2(io_context, "2.txt", boost::asio::stream_file::read_only);
+
+    std::vector<char> arr1(BUFFER_SIZE);
+    std::vector<char> arr2(BUFFER_SIZE);
     std::vector<char> results;
 
-    stream.async_read_some(
-        boost::asio::buffer(arr),
+    stream1.async_read_some(
+        boost::asio::buffer(arr1),
         [&](const boost::system::error_code& ec, std::size_t n) {
             if (!ec) {
-                std::cout << "Read " << n << " bytes from stream" << std::endl;
-                results.insert(results.end(), arr.begin(), arr.begin() + n);
+                std::cout << "Read " << n << " bytes from stream1" << std::endl;
+                results.insert(results.end(), arr1.begin(), arr1.begin() + n);
+            }
+        }
+    );
+
+    stream2.async_read_some(
+        boost::asio::buffer(arr2),
+        [&](const boost::system::error_code& ec, std::size_t n) {
+            if (!ec) {
+                std::cout << "Read " << n << " bytes from stream2" << std::endl;
+                results.insert(results.end(), arr2.begin(), arr2.begin() + n);
             }
         }
     );
